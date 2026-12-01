@@ -130,7 +130,7 @@
     }[v.body];
     const mane = v.name === 'lion' ? `<g filter="url(#fz${id})"><ellipse cx="50" cy="62" rx="40" ry="40" fill="url(#hg${id})"/>${fuzzRing(50, 62, 40, 40, v.hat, 18, 8)}</g>` : '';
     const tip = v.name === 'bun' ? '' : `<polygon points="${sp(50, v.name === 'lion' ? 22 : 10, 7, 3.6)}" fill="#e8c68e" stroke="#c99b55" stroke-width=".8" stroke-linejoin="round"/>`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" width="200" height="244"><defs>
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" width="300" height="366"><defs>
       <radialGradient id="hg${id}" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="${lighten(v.hat, .4)}"/><stop offset=".35" stop-color="${v.hat}"/><stop offset="1" stop-color="${v.hatD}"/></radialGradient>
       <radialGradient id="fg${id}" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffd9c2"/><stop offset="1" stop-color="#f0a080"/></radialGradient>
       <filter id="fz${id}" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${3 + id.length * 7}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
@@ -147,7 +147,7 @@
 
   /* ---------------- MAKE A WISH 蜡烛 ---------------- */
   function wishCandleSVG() {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 178" width="160" height="356">
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 178" width="240" height="534">
       <defs><pattern id="stc" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="14" height="14" fill="#fff3e6"/><rect width="6" height="14" fill="#d9483b"/></pattern>
       <radialGradient id="glc"><stop offset="0" stop-color="#ffe28a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe28a" stop-opacity="0"/></radialGradient></defs>
       <circle cx="40" cy="27" r="34" fill="url(#glc)"/>
@@ -212,8 +212,8 @@
     return c;
   }
   function jersey(j) {
-    const c = mk(320, 250), g = c.getContext('2d');
-    g.translate(160, 122); g.scale(2, 2);
+    const c = mk(480, 375), g = c.getContext('2d');
+    g.translate(240, 183); g.scale(3, 3);
     g.shadowColor = '#000a'; g.shadowBlur = 8;
     g.beginPath(); g.moveTo(-28, -50); g.quadraticCurveTo(0, -40, 28, -50); g.lineTo(58, -36); g.lineTo(70, -6); g.lineTo(48, 2); g.lineTo(42, -14); g.lineTo(40, 52); g.quadraticCurveTo(0, 58, -40, 52); g.lineTo(-42, -14); g.lineTo(-48, 2); g.lineTo(-70, -6); g.lineTo(-58, -36); g.closePath();
     g.fillStyle = j.color; g.fill(); g.shadowBlur = 0;
@@ -252,7 +252,8 @@
     return c;
   }
   function polaroid(img, label, hue) {
-    const W = 200, H = 240, c = mk(W, H), g = c.getContext('2d');
+    const W = 200, H = 240, c = mk(W * 1.5, H * 1.5), g = c.getContext('2d');
+    g.scale(1.5, 1.5);
     checker(g, W, H, 8, '#d9483b', '#fff7ea');
     g.fillStyle = '#fbf3e2'; g.fillRect(8, 8, W - 16, H - 16);
     const px = 20, py = 20, pw = W - 40, ph = pw;
@@ -281,12 +282,12 @@
     } catch (e) { /* ignore */ }
     const kidImgs = await Promise.all(KIDS.map((v, i) => loadSVG(kidSVG(v, 'k' + i))));
     const kids = kidImgs.map(img => {
-      const c = mk(200, 244);
-      if (img) c.getContext('2d').drawImage(img, 0, 0, 200, 244);
+      const c = mk(300, 366);
+      if (img) c.getContext('2d').drawImage(img, 0, 0, 300, 366);
       return c;
     });
     const wimg = await loadSVG(wishCandleSVG());
-    const wish = mk(160, 356); if (wimg) wish.getContext('2d').drawImage(wimg, 0, 0, 160, 356);
+    const wish = mk(240, 534); if (wimg) wish.getContext('2d').drawImage(wimg, 0, 0, 240, 534);
     return {
       kids, wish,
       bauble: bauble(), ball: football(),

@@ -36,12 +36,14 @@
 
     /* ---------- 布局 ---------- */
     resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.dpr = dpr; this.W = innerWidth; this.H = innerHeight;
-      this.cv.width = Math.round(this.W * dpr); this.cv.height = Math.round(this.H * dpr);
-      this.cv.style.width = this.W + 'px'; this.cv.style.height = this.H + 'px';
+      this.W = innerWidth; this.H = innerHeight;
       const wasMobile = this.mobile;
       this.mobile = this.W < 760 || this.W / this.H < 0.8;
+      // 手机按真实清晰度画（iPhone 为 3 倍），避免被浏览器拉伸变糊；电脑最多 2 倍
+      const dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? 3 : 2);
+      this.dpr = dpr;
+      this.cv.width = Math.round(this.W * dpr); this.cv.height = Math.round(this.H * dpr);
+      this.cv.style.width = this.W + 'px'; this.cv.style.height = this.H + 'px';
       this.stars = [];
       const n = this.mobile ? 140 : 320;
       for (let i = 0; i < n; i++) this.stars.push({ x: R() * this.W, y: R() * this.H, r: R() * 1.1 + .25, a: .15 + R() * .5, p: R() * TAU, s: .5 + R() * 2 });
@@ -86,7 +88,7 @@
       return { ...polar(T.r, a, T.y0 + R() * (T.h - drip(T, a) * .6)), c: pick(T.c), s: .014 + R() * .014, b: 1.35 };
     }
     genParticles() {
-      const N = this.mobile ? 2600 : 3800, arr = [];
+      const N = this.mobile ? 2000 : 3800, arr = [];
       for (let i = 0; i < N; i++) {
         const tp = this.treePt(), cp = this.cakePt(), s = unitBall();
         const cur = this.shape === 'tree' ? tp : cp;
@@ -307,7 +309,7 @@
       this.drawn = items;
 
       // 粒子：大部分是清晰的小亮点，少数是带光晕的闪光星（偶尔闪出十字星芒）
-      const dotK = this.mobile ? .8 : .62, fScale = this.mobile ? .8 : 1;
+      const dotK = this.mobile ? .68 : .62, fScale = this.mobile ? .8 : 1, dotA0 = this.mobile ? .15 : .22;
       const drawParts = list => {
         g.globalCompositeOperation = 'lighter';
         for (const r of list) {
@@ -323,15 +325,16 @@
             }
           } else {
             const s = Math.max(1.4, p.sz * r.k * dotK * (.65 + .55 * d));
-            g.globalAlpha = Math.min(1, (.22 + .78 * d) * (.7 + .3 * tw) * p.b);
+            g.globalAlpha = Math.min(1, (dotA0 + (1 - dotA0) * d) * (.7 + .3 * tw) * p.b);
             g.drawImage(this.dot[p.c], r.sx - s / 2, r.sy - s / 2, s, s);
           }
         }
         g.globalCompositeOperation = 'source-over';
       };
+      const itA0 = this.mobile ? .88 : .72;
       const drawItems = list => {
         for (const o of list) {
-          g.globalAlpha = o.vis * (.72 + .28 * clamp((o._z + 1.2) / 2.4, 0, 1));
+          g.globalAlpha = o.vis * (itA0 + (1 - itA0) * clamp((o._z + 1.2) / 2.4, 0, 1));
           const sway = sc ? Math.sin(t * .8 + o.ph) * .08 : 0;
           const hl = o === this.hoverItem ? 1.08 : 1;
           g.save(); g.translate(o._sx, o._sy); g.rotate(o.rot + sway);
@@ -339,10 +342,15 @@
           g.restore();
         }
       };
-      drawParts(back);
-      drawItems(items.filter(o => o._z < 0));
-      drawParts(front);
-      drawItems(items.filter(o => o._z >= 0));
+      if (this.mobile) {
+        // 手机：粒子全部画在物件下面，照片 / 星星人不被粒子盖住
+        drawParts(back); drawParts(front); drawItems(items);
+      } else {
+        drawParts(back);
+        drawItems(items.filter(o => o._z < 0));
+        drawParts(front);
+        drawItems(items.filter(o => o._z >= 0));
+      }
 
       // 烟花
       if (this.fw.length) {
