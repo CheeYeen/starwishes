@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0812">
+<title>Happy Birthday</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38' fill='%23f5c94a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+
+<canvas id="scene" aria-label="可以拖动旋转的生日星空"></canvas>
+
+<!-- 主页面 -->
+<main id="main" class="hidden">
+  <div class="brand serif">✧ <span data-t="nameUpper"></span></div>
+  <div class="tag">A BIRTHDAY WRITTEN IN THE STARS</div>
+  <button class="music" id="musicBtn">♪ 音乐：关</button>
+  <div class="hero">
+    <div class="date" data-t="dateEn"></div>
+    <h1 class="h1 serif">Happy Birthday,<br><span class="name"><span data-t="name"></span>.</span></h1>
+    <p class="sub serif en" data-t="subtitleEn"></p>
+    <p class="sub zh" data-t="subtitleZh"></p>
+  </div>
+  <nav class="bar">
+    <button id="gatherBtn" class="on">✧ 聚合</button>
+    <button id="scatterBtn">↗ 散开</button>
+    <button id="shapeBtn" class="tog">🎄 树 ⇄ 🎂</button>
+    <button id="addBtn">＋ 照片</button>
+  </nav>
+  <div class="hint" id="hint"></div>
+  <div class="corner">
+    <button id="guideBtn">? 玩法</button>
+    <button id="rereadBtn">✉ 重读生日信</button>
+  </div>
+  <div class="state" id="state">GATHER · 聚合</div>
+</main>
+
+<!-- 玩法说明卡 -->
+<div id="guide" class="hidden" role="dialog" aria-label="玩法说明">
+  <div class="guide-k">✦ 玩法</div>
+  <ul id="guideList"></ul>
+  <div class="guide-tip">点任意处关闭</div>
+</div>
+
+<!-- 信封开场 -->
+<section id="intro">
+  <div class="intro-top">A LITTLE MAGIC, SEALED FOR YOU</div>
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="env-letter">
+      <div class="s">WITH LOVE &amp; STARDUST</div>
+      <div class="hb">Happy Birthday</div>
+      <div class="nm" data-t="name"></div>
+      <div class="dt" data-t="dateDot"></div>
+      <div class="fr">from <span data-t="from"></span></div>
+    </div>
+    <div class="env-pocket"><div class="env-front-text">Happy Birthday, <span data-t="name"></span> · <span data-t="dateShort"></span></div></div>
+    <div class="env-flap"></div>
+    <button class="env-seal" id="seal" aria-label="点击火漆印打开信封"></button>
+  </div>
+  <div class="intro-bottom">点击火漆印 · OPEN YOUR LITTLE UNIVERSE</div>
+</section>
+
+<!-- 信件 -->
+<div id="letter" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="paper">
+    <div class="paper-k">WITH LOVE &amp; STARDUST</div>
+    <h2 class="serif">Happy Birthday, <span class="nm" data-t="name"></span></h2>
+    <div class="paper-date" data-t="dateDot"></div>
+    <div class="paper-title" data-t="letterTitle"></div>
+    <div class="paper-body" id="letterBody"></div>
+    <div class="paper-from" data-t="letterSign"></div>
+    <button id="enterBtn" class="enter">打开我的小宇宙 ✦</button>
+  </div>
+</div>
+
+<!-- 照片放大 -->
+<div id="lightbox" class="modal hidden" role="dialog" aria-modal="true">
+  <button class="lb-x" id="lbClose" aria-label="关闭">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+  <div class="lb-card" id="lbCard">
+    <div class="lb-photo" id="lbPhoto"></div>
+    <div class="lb-cap"><b id="lbCap"></b><small id="lbDate"></small></div>
+    <div class="lb-stamp">★</div>
+  </div>
+  <div class="lb-hint">点空白处关闭 · 左右滑看下一张</div>
+</div>
+
+<div id="goal" aria-hidden="true">GOAL!</div>
+<div id="toast" role="status"></div>
+<input type="file" id="fileInput" accept="image/*" multiple hidden>
+<audio id="bgm" loop preload="none"></audio>
+
+<script src="js/config.js?v=8"></script>
+<script src="js/art.js?v=8"></script>
+<script src="js/scene.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
+</body>
+</html>
